@@ -1,0 +1,10 @@
+data/raw/*
+data/interim/*
+data/processed/*
+data/qa/*
+archive/*
+.venv/
+*.duckdb
+*.parquet
+__pycache__/
+.DS_Store
