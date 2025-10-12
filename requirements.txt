@@ -6,9 +6,9 @@
 #
 annotated-types==0.7.0
     # via pydantic
-click==8.3.0
+click==8.1.8
     # via typer
-dnspython==2.3.0
+dnspython==2.6.1
     # via
     #   -r requirements.in
     #   email-validator
@@ -18,9 +18,11 @@ email-validator==2.2.0
     # via -r requirements.in
 idna==3.11
     # via email-validator
+importlib-metadata==8.7.0
+    # via typeguard
 loguru==0.7.3
     # via -r requirements.in
-markdown-it-py==4.0.0
+markdown-it-py==3.0.0
     # via rich
 mdurl==0.1.2
     # via markdown-it-py
@@ -95,3 +97,5 @@ usaddress==0.5.16
     # via -r requirements.in
 wrapt==1.17.3
     # via pandera
+zipp==3.23.0
+    # via importlib-metadata
