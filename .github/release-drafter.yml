@@ -1,0 +1,15 @@
+name-template: "v$NEXT_PATCH_VERSION"
+tag-template: "v$NEXT_PATCH_VERSION"
+change-template: "- $TITLE (#$NUMBER) by @$AUTHOR"
+
+categories:
+  - title: "🚀 Features"
+    labels: [enhancement]
+  - title: "🐛 Fixes"
+    labels: [bug]
+  - title: "🧰 Maintenance"
+    labels: [chore, deps, documentation]
+
+template: |
+  ## What’s Changed
+  $CHANGES
