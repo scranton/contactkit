@@ -1,3 +1,6 @@
+[![CI](https://img.shields.io/github/actions/workflow/status/scranton/contactkit/ci.yml?branch=main)](https://github.com/scranton/contactkit/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 # ContactKit
 
 One-time, deterministic pipeline to consolidate **Mac vCard 3.0**, **Gmail CSV**, and **LinkedIn CSV** into a clean Parquet dataset.  
