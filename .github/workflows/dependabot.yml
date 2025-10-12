@@ -1,6 +1,5 @@
 version: 2
 updates:
-  # Keep Python packages up to date
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
@@ -8,9 +7,25 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "deps"
-
-  # Keep GitHub Actions up to date
+    # For requirements.in
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    # For requirements.txt
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
