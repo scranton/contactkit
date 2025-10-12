@@ -4,6 +4,10 @@
 __pycache__/
 .DS_Store
 
+# JetBrains IDE project files (DataSpell / IntelliJ)
+.idea/
+*.iml
+
 # Data (local only)
 data/raw/*
 data/interim/*
