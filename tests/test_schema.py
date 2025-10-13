@@ -8,12 +8,16 @@ def test_validate_contacts():
     df = pd.DataFrame(
         [
             {
-                "source_name": "Mac",
+                "source_name": "mac",
+                "source_record_id": "1",
                 "name_full": "Jane Public Jr, CPA",
                 "name_norm_key": "jane public jr",
-                "emails_norm": ["jane.public@example.com"],
-                "phones_norm": ["+15551234567"],
-                "addresses_norm": ["123 Main St"],
+                "name_given": None,
+                "name_family": None,
+                "name_generation": None,
+                "email": {},
+                "phone": {},
+                "address": {},
                 "notes": ["CPA"],
             }
         ]

@@ -38,8 +38,6 @@ build-backend = "setuptools.build_meta"
 line-length = 100
 target-version = "py311"
 
-# Customize rules as needed
-lint.extend-select = ["E", "F", "I", "UP"]
-
-#Ignore specific rules
-lint.ignore = ["E501", "E701", "E702", "UP007", "UP045"]
+[tool.ruff.lint]
+extend-select = ["E", "F", "I", "UP"]
+ignore = ["E501", "E701", "E702", "UP007", "UP045"]
