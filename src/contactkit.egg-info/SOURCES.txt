@@ -1,0 +1,17 @@
+LICENSE
+README.md
+pyproject.toml
+src/contactkit/__init__.py
+src/contactkit/audit.py
+src/contactkit/constants.py
+src/contactkit/ids.py
+src/contactkit/merge.py
+src/contactkit/normalize.py
+src/contactkit/schemas.py
+src/contactkit.egg-info/PKG-INFO
+src/contactkit.egg-info/SOURCES.txt
+src/contactkit.egg-info/dependency_links.txt
+src/contactkit.egg-info/requires.txt
+src/contactkit.egg-info/top_level.txt
+tests/test_imports.py
+tests/test_schema.py
