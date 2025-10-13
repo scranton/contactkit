@@ -24,10 +24,10 @@ dependencies = [
     "pandas<2.3",
 ]
 
-[dependency-groups]
+[project.optional-dependencies]
 dev = [
-  "ruff",
-  "pytest",
+    "ruff",
+    "pytest"
 ]
 
 [build-system]
@@ -42,4 +42,4 @@ target-version = "py311"
 lint.extend-select = ["E", "F", "I", "UP"]
 
 #Ignore specific rules
-lint.ignore = ["E501", "E701", "E702"]
+lint.ignore = ["E501", "E701", "E702", "UP007", "UP045"]

@@ -4,7 +4,7 @@ venv:
 	uv venv --clear && . .venv/bin/activate
 
 deps:
-	. .venv/bin/activate && uv pip install -e .
+	. .venv/bin/activate && uv pip install -e .[dev]
 
 lint:
 	.venv/bin/ruff check src scripts
