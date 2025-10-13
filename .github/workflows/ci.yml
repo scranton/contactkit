@@ -27,24 +27,15 @@ jobs:
           echo "Tree:"
           git ls-tree -r --name-only HEAD | sed 's/^/ - /'
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v3
 
-      - name: Install uv
-        run: pip install uv
-
-      - name: Create venv & install deps
-        run: |
-          python -m venv .venv
-          source .venv/bin/activate
-          uv pip install -e .
-          python -V
-          uv pip install ruff
+      - name: Sync dependencies (lockfile check)
+        run: uv sync --frozen
 
       - name: Print versions
         run: |
+          uv venv
           .venv/bin/python - <<'PY'
           import sys, platform
           print("python:", sys.executable)
