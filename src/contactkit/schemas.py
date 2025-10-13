@@ -1,8 +1,8 @@
+import pandas as pd  # add pandas for conversion
 import pandera as pa
-from pandera.typing import Series
 import polars as pl
-from typing import Optional
-from pandera import SchemaModel, Field
+from pandera import Field, SchemaModel
+from pandera.typing import Series
 
 
 class ContactSchema(SchemaModel):
@@ -13,7 +13,7 @@ class ContactSchema(SchemaModel):
     emails_norm: Series[object] = Field(nullable=True)
     phones_norm: Series[object] = Field(nullable=True)
     addresses_norm: Series[object] = Field(nullable=True)
-    # notes is provided by the pipeline; keep it nullable without default
+    # notes are provided by the pipeline; keep it nullable without a default
     notes: Series[object] = Field(nullable=True)
 
     class Config:
@@ -21,10 +21,22 @@ class ContactSchema(SchemaModel):
         strict = False
         add_missing_columns = True
 
+
 # Simple helper for polars -> pandas validation
-def validate_contacts(df: pl.DataFrame) -> None:
+def validate_contacts(df) -> None:
+    """
+    Validate contacts using Pandera's pandas backend.
+    Accepts a pandas.DataFrame or polars.DataFrame. Polars inputs are converted.
+    """
+    # Normalize to pandas for Pandera validation
+    if isinstance(df, pl.DataFrame):
+        # Polars -> pandas conversion preserves column names/dtypes adequately for schema checks
+        df = df.to_pandas(use_pyarrow_extension_array=True)
+    elif not isinstance(df, pd.DataFrame):
+        raise TypeError("validate_contacts expects a pandas or polars DataFrame")
+
     try:
-        ContactSchema.validate(df.to_pandas(), lazy=True)
+        ContactSchema.validate(df, lazy=True)
     except pa.errors.SchemaError as e:
         print(f"Schema validation failed: {e}")
         raise

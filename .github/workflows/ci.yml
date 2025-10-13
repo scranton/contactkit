@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONUNBUFFERED: "1"
-      PYTHONPATH: ${{ github.workspace }}/src  # <-- let Python find contactkit
+      PYTHONPATH: ${{ github.workspace }}/src
 
     steps:
       - name: Check out
@@ -32,20 +32,16 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install uv
+        run: pip install uv
+
       - name: Create venv & install deps
         run: |
           python -m venv .venv
           source .venv/bin/activate
+          uv pip install -e .
           python -V
-          pip install --upgrade pip
-          if [ -f requirements.in ]; then
-            pip install -r requirements.in
-          elif [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          else
-            echo "No requirements file found" && exit 1
-          fi
-          pip install ruff
+          uv pip install ruff
 
       - name: Print versions
         run: |
@@ -58,10 +54,13 @@ jobs:
           print("polars", polars.__version__, "duckdb", duckdb.__version__, "pydantic", pydantic.__version__)
           PY
 
-      # During bring-up, annotate but don't fail the build on lint.
       - name: Lint (ruff, non-blocking initially)
         continue-on-error: true
         run: .venv/bin/ruff check src scripts --output-format=github
+
+      - name: Run tests
+        run: |
+          .venv/bin/python -m pytest tests
 
       - name: Smoke import (ensure src is on PYTHONPATH)
         run: |

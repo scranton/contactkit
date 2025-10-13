@@ -8,9 +8,16 @@ Contact normalization helpers:
 """
 
 import re
+
 import phonenumbers
-from email_validator import validate_email, EmailNotValidError
-from contactkit.constants import PRO_SUFFIXES, GEN_SUFFIXES, DEFAULT_REGION, PUNCT_TO_STRIP
+from email_validator import EmailNotValidError, validate_email
+
+from contactkit.constants import (
+    DEFAULT_REGION,
+    GEN_SUFFIXES,
+    PRO_SUFFIXES,
+    PUNCT_TO_STRIP,
+)
 
 
 # ---------------------------------------------------------------------
@@ -108,7 +115,11 @@ def normalize_phone(phone_str: str) -> dict:
     try:
         parsed = phonenumbers.parse(s, DEFAULT_REGION)
         e164 = phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)
-        kind = "mobile" if phonenumbers.number_type(parsed) == phonenumbers.PhoneNumberType.MOBILE else "unknown"
+        kind = (
+            "mobile"
+            if phonenumbers.number_type(parsed) == phonenumbers.PhoneNumberType.MOBILE
+            else "unknown"
+        )
         return dict(raw=phone_str, e164=e164, kind=kind)
     except phonenumbers.NumberParseException:
         return dict(raw=phone_str, e164=None, kind=None)

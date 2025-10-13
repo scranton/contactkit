@@ -5,8 +5,24 @@ Normalization constants for ContactKit
 
 # Professional suffixes or certifications to strip from names
 PRO_SUFFIXES = {
-    "cpa", "phd", "md", "mba", "jd", "esq", "esquire", "pe", "p.e.",
-    "rn", "dmd", "dds", "do", "m.d.", "d.o.", "ms", "msc", "m.s."
+    "cpa",
+    "phd",
+    "md",
+    "mba",
+    "jd",
+    "esq",
+    "esquire",
+    "pe",
+    "p.e.",
+    "rn",
+    "dmd",
+    "dds",
+    "do",
+    "m.d.",
+    "d.o.",
+    "ms",
+    "msc",
+    "m.s.",
 }
 
 # Generational suffixes to keep (these distinguish people)

@@ -16,8 +16,8 @@ __version__ = "0.1.0"
 # Re-export common helpers for convenient imports:
 #   from contactkit import normalize_name
 from .normalize import (
-    normalize_name,
-    normalize_email,
-    normalize_phone,
     normalize_address,
+    normalize_email,
+    normalize_name,
+    normalize_phone,
 )

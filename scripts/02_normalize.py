@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
-import sys, os
+import os
+import sys
+
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
 
 import polars as pl
-from contactkit.normalize import normalize_name, normalize_email, normalize_phone, normalize_address
+
+from contactkit.normalize import (
+    normalize_address,
+    normalize_email,
+    normalize_name,
+    normalize_phone,
+)
 from contactkit.schemas import validate_contacts
 
 INP = "data/interim/01_ingested.parquet"
 OUT = "data/interim/02_normalized.parquet"
+
 
 def main():
     df = pl.read_parquet(INP)
@@ -26,36 +35,60 @@ def main():
     # ---- first email/phone/address ----
     emails = [normalize_email(e[0] if e else None) for e in df["emails_raw"].to_list()]
     phones = [normalize_phone(p[0] if p else None) for p in df["phones_raw"].to_list()]
-    addrs  = [normalize_address(a[0] if a else None) for a in df["addresses_raw"].to_list()]
+    addrs = [normalize_address(a[0] if a else None) for a in df["addresses_raw"].to_list()]
 
     # EXPLICIT SCHEMAS to prevent Null-type inference
     email_schema = {"value": pl.Utf8, "domain": pl.Utf8, "mx_valid": pl.Boolean}
     phone_schema = {"raw": pl.Utf8, "e164": pl.Utf8, "kind": pl.Utf8}
-    addr_schema  = {"raw": pl.Utf8, "addr1": pl.Utf8, "city": pl.Utf8,
-                    "state": pl.Utf8, "postal_code": pl.Utf8, "country": pl.Utf8}
+    addr_schema = {
+        "raw": pl.Utf8,
+        "addr1": pl.Utf8,
+        "city": pl.Utf8,
+        "state": pl.Utf8,
+        "postal_code": pl.Utf8,
+        "country": pl.Utf8,
+    }
 
     emails_df = pl.DataFrame(emails, schema=email_schema, infer_schema_length=0).rename(
-        {"value":"email_value","domain":"email_domain","mx_valid":"email_mx_valid"}
+        {"value": "email_value", "domain": "email_domain", "mx_valid": "email_mx_valid"}
     )
     phones_df = pl.DataFrame(phones, schema=phone_schema, infer_schema_length=0).rename(
-        {"raw":"phone_raw","e164":"phone_e164","kind":"phone_kind"}
+        {"raw": "phone_raw", "e164": "phone_e164", "kind": "phone_kind"}
     )
-    addrs_df  = pl.DataFrame(addrs, schema=addr_schema, infer_schema_length=0).rename(
-        {"raw":"addr_raw","addr1":"addr1","city":"addr_city",
-         "state":"addr_state","postal_code":"addr_postal","country":"addr_country"}
+    addrs_df = pl.DataFrame(addrs, schema=addr_schema, infer_schema_length=0).rename(
+        {
+            "raw": "addr_raw",
+            "addr1": "addr1",
+            "city": "addr_city",
+            "state": "addr_state",
+            "postal_code": "addr_postal",
+            "country": "addr_country",
+        }
     )
 
     # Define struct dtypes for list-of-struct columns
     email_struct = pl.Struct({"value": pl.Utf8, "domain": pl.Utf8, "mx_valid": pl.Boolean})
     phone_struct = pl.Struct({"raw": pl.Utf8, "e164": pl.Utf8, "kind": pl.Utf8})
-    addr_struct  = pl.Struct({"raw": pl.Utf8, "addr1": pl.Utf8, "city": pl.Utf8,
-                              "state": pl.Utf8, "postal_code": pl.Utf8, "country": pl.Utf8})
+    addr_struct = pl.Struct(
+        {
+            "raw": pl.Utf8,
+            "addr1": pl.Utf8,
+            "city": pl.Utf8,
+            "state": pl.Utf8,
+            "postal_code": pl.Utf8,
+            "country": pl.Utf8,
+        }
+    )
 
     # Coerce dicts -> tuples matching struct field order
     def as_email_tuple(e):
         if not e or (e.get("value") is None and e.get("domain") is None):
             return None
-        return e.get("value"), e.get("domain"), bool(e.get("mx_valid")) if e.get("mx_valid") is not None else None
+        return (
+            e.get("value"),
+            e.get("domain"),
+            bool(e.get("mx_valid")) if e.get("mx_valid") is not None else None,
+        )
 
     def as_phone_tuple(p):
         if not p or (p.get("raw") is None and p.get("e164") is None):
@@ -65,8 +98,14 @@ def main():
     def as_addr_tuple(a):
         if not a or (a.get("raw") is None and a.get("addr1") is None):
             return None
-        return (a.get("raw"), a.get("addr1"), a.get("city"),
-                a.get("state"), a.get("postal_code"), a.get("country"))
+        return (
+            a.get("raw"),
+            a.get("addr1"),
+            a.get("city"),
+            a.get("state"),
+            a.get("postal_code"),
+            a.get("country"),
+        )
 
     emails_norm_col = [[t] if (t := as_email_tuple(e)) else [] for e in emails]
     phones_norm_col = [[t] if (t := as_phone_tuple(p)) else [] for p in phones]
@@ -77,7 +116,9 @@ def main():
         {
             "emails_norm": pl.Series("emails_norm", emails_norm_col, dtype=pl.List(email_struct)),
             "phones_norm": pl.Series("phones_norm", phones_norm_col, dtype=pl.List(phone_struct)),
-            "addresses_norm": pl.Series("addresses_norm", addresses_norm_col, dtype=pl.List(addr_struct)),
+            "addresses_norm": pl.Series(
+                "addresses_norm", addresses_norm_col, dtype=pl.List(addr_struct)
+            ),
             "notes": [""] * len(emails_norm_col),
         }
     )
@@ -90,6 +131,7 @@ def main():
     validate_contacts(df)
     df.write_parquet(OUT)
     print(f"✅ Normalized {df.height} rows → {OUT}")
+
 
 if __name__ == "__main__":
     main()

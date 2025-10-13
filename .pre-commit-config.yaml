@@ -1,0 +1,28 @@
+# .pre-commit-config.yaml
+repos:
+  # General file hygiene
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-added-large-files
+
+  # Ruff (lint + format)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.8
+    hooks:
+      - id: ruff
+        args: [--fix]         # auto-fix on commit
+      - id: ruff-format       # formatter (optional if you use black)
+
+  # Run pytest as a local hook (uses your active env)
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: pytest -q
+        language: system      # use your .venv; no extra env made
+        pass_filenames: false # run full test suite
+        types: [python]

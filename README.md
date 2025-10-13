@@ -3,7 +3,7 @@
 
 # ContactKit
 
-One-time, deterministic pipeline to consolidate **Mac vCard 3.0**, **Gmail CSV**, and **LinkedIn CSV** into a clean Parquet dataset.  
+One-time, deterministic pipeline to consolidate **Mac vCard 3.0**, **Gmail CSV**, and **LinkedIn CSV** into a clean Parquet dataset.
 You’re here: ingest ✅ and normalize ✅ are running locally in DataSpell.
 
 ## Environment
@@ -21,9 +21,8 @@ brew install uv duckdb jq ripgrep git direnv
 
 ### Python setup
 ```
-uv venv && source .venv/bin/activate
-uv pip install -r requirements.in
-uv pip freeze > requirements.lock
+make venv
+make requirements
 ```
 
 > If you use **direnv**, create `.envrc` at project root:
