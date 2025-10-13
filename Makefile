@@ -1,10 +1,10 @@
-.PHONY: venv deps lint test ingest normalize check-requirements-sync requirements
+.PHONY: venv deps lint test ingest normalize
 
 venv:
 	uv venv --clear && . .venv/bin/activate
 
 deps:
-	. .venv/bin/activate && uv pip install -r requirements.in
+	. .venv/bin/activate && uv pip install -e .
 
 lint:
 	.venv/bin/ruff check src scripts
@@ -17,10 +17,3 @@ ingest:
 
 normalize:
 	.venv/bin/python scripts/02_normalize.py
-
-check-requirements-sync:
-	bash -c "comm -23 <(grep -v '^#' requirements.txt) <(grep -v '^#' requirements.lock) | grep . && echo 'requirements.txt and requirements.lock are not in sync!' && exit 1 || true"
-
-requirements:
-	. .venv/bin/activate && uv pip compile requirements.in --output-file requirements.txt
-	. .venv/bin/activate && uv pip compile requirements.in --output-file requirements.lock

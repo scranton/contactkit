@@ -20,9 +20,9 @@ brew install uv duckdb jq ripgrep git direnv
 ```
 
 ### Python setup
-```
+```sh
 make venv
-make requirements
+make deps
 ```
 
 > If you use **direnv**, create `.envrc` at project root:
@@ -50,8 +50,6 @@ contactkit/
 ├─ docs/
 │  └─ _generated/
 ├─ .venv/
-├─ requirements.in
-├─ requirements.lock
 ├─ .gitignore
 └─ README.md
 ```
@@ -66,14 +64,14 @@ data/raw/linkedin.csv
 ```
 
 2) **Ingest**
-```
-python scripts/01_ingest.py
+```sh
+make ingest
 # → data/interim/01_ingested.parquet
 ```
 
 3) **Normalize**
-```
-python scripts/02_normalize.py
+```sh
+make normalize
 # → data/interim/02_normalized.parquet
 ```
 
