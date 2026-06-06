@@ -7,7 +7,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
     "polars>=1.9,<1.13",
-    "pyarrow>=16,<18",
+    "pyarrow>=21.0.0,<22",
     "duckdb>=1.1,<1.5",
     "pydantic>=2.8,<2.11",
     "pandera>=0.19,<0.20",
